@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة التميز المهني | أ. نعمه</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #D4A843; --gold-light: #F0C862; --gold-dark: #A07820;
+  --emerald: #0D7A5F; --emerald-light: #12A87F;
+  --bg: #050F1A; --bg-card: #071825; --bg-card2: #0A1F30;
+  --text: #E8F4F0; --soft: #8AACB8;
+  --border: rgba(212,168,67,0.22);
+  --ruby: #C0392B; --sapphire: #1A6FA0; --amethyst: #7B3FA5;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Cairo','Tajawal',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; overflow-x:hidden; }
+body::before { content:''; position:fixed; inset:0; background:radial-gradient(ellipse 60% 40% at 20% 20%,rgba(13,122,95,.08) 0%,transparent 60%),radial-gradient(ellipse 50% 60% at 80% 80%,rgba(212,168,67,.06) 0%,transparent 60%); pointer-events:none; z-index:0; }
+
+.stars { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+.star { position:absolute; border-radius:50%; background:var(–gold-light); animation:twinkle var(–d,4s) ease-in-out infinite; opacity:0; }
+@keyframes twinkle { 0%,100%{opacity:0;transform:scale(.5)} 50%{opacity:var(–o,.6);transform:scale(1)} }
+
+.wrap { position:relative; z-index:1; max-width:1440px; margin:0 auto; padding:20px; }
+
+/* HEADER */
+header { text-align:center; padding:50px 20px 30px; }
+.badge { display:inline-flex; align-items:center; gap:8px; background:linear-gradient(135deg,rgba(212,168,67,.15),rgba(212,168,67,.05)); border:1px solid rgba(212,168,67,.4); border-radius:30px; padding:7px 20px; font-size:12px; color:var(–gold-light); letter-spacing:2px; margin-bottom:22px; }
+h1 { font-size:clamp(28px,4.5vw,52px); font-weight:900; line-height:1.2; margin-bottom:8px; }
+h1 span { background:linear-gradient(135deg,var(–gold),var(–gold-light),var(–emerald-light)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.sub { color:var(–soft); font-size:15px; }
+
+/* SCORE RING */
+.ring-wrap { display:flex; justify-content:center; margin:35px 0 30px; }
+.ring-svg { transform:rotate(-90deg); filter:drop-shadow(0 0 18px rgba(212,168,67,.45)); }
+.ring-bg { fill:none; stroke:rgba(212,168,67,.1); stroke-width:12; }
+.ring-fill { fill:none; stroke:url(#grd); stroke-width:12; stroke-linecap:round; stroke-dasharray:565; stroke-dashoffset:565; transition:stroke-dashoffset 2s cubic-bezier(.4,0,.2,1); }
+.ring-center { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.ring-num { font-size:44px; font-weight:900; color:var(–gold-light); }
+.ring-lbl { font-size:11px; color:var(–soft); }
+.ring-stars { display:flex; gap:3px; margin-top:5px; }
+.rstar { font-size:13px; opacity:0; transform:scale(0); animation:starpop .3s ease forwards; }
+@keyframes starpop { to{opacity:1;transform:scale(1)} }
+
+/* STATS */
+.stats { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-bottom:35px; }
+.sc { background:var(–bg-card); border:1px solid var(–border); border-radius:16px; padding:18px; text-align:center; transition:all .3s; cursor:default; }
+.sc:hover { border-color:var(–gold); transform:translateY(-3px); box-shadow:0 16px 35px rgba(0,0,0,.3),0 0 25px rgba(212,168,67,.08); }
+.sc-icon { font-size:28px; margin-bottom:8px; }
+.sc-val { font-size:26px; font-weight:900; color:var(–gold-light); }
+.sc-lbl { font-size:11px; color:var(–soft); margin-top:3px; }
+
+/* NAV TABS */
+.tab-nav { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:28px; border-bottom:1px solid var(–border); padding-bottom:14px; }
+.tab { background:transparent; border:1px solid var(–border); border-radius:30px; padding:9px 18px; font-family:‘Cairo’,sans-serif; font-size:13px; color:var(–soft); cursor:pointer; transition:all .25s; }
+.tab:hover { border-color:var(–gold); color:var(–gold-light); }
+.tab.active { background:linear-gradient(135deg,var(–gold-dark),var(–gold)); border-color:transparent; color:#fff; font-weight:700; box-shadow:0 6px 20px rgba(212,168,67,.3); }
+
+/* SECTIONS */
+.section { display:none; animation:fadeUp .4s ease forwards; }
+.section.active { display:block; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+/* SECTION TITLE */
+.sec-title { font-size:19px; font-weight:800; color:var(–gold-light); margin-bottom:20px; display:flex; align-items:center; gap:10px; }
+.sec-title::after { content:’’; flex:1; height:1px; background:linear-gradient(90deg,var(–border),transparent); }
+
+/* CRITERIA GRID */
+.crit-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:16px; }
+.ccard { background:var(–bg-card); border:1px solid var(–border); border-radius:20px; padding:20px; cursor:pointer; transition:all .35s; position:relative; overflow:hidden; }
+.ccard:hover { transform:translateY(-5px); border-color:rgba(212,168,67,.5); box-shadow:0 20px 45px rgba(0,0,0,.35); }
+.ccard.expanded { border-color:var(–gold); }
+.cglow { position:absolute; top:-25px; right:-25px; width:90px; height:90px; border-radius:50%; opacity:.08; transition:opacity .3s; }
+.ccard:hover .cglow { opacity:.14; }
+.ch { display:flex; align-items:flex-start; gap:12px; margin-bottom:14px; }
+.cicon { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
+.cnum { font-size:11px; color:var(–soft); letter-spacing:1px; }
+.ctitle { font-size:14px; font-weight:700; line-height:1.4; }
+.csub { font-size:11px; margin-bottom:12px; opacity:.85; }
+.prog-hd { display:flex; justify-content:space-between; margin-bottom:5px; }
+.prog-lbl { font-size:11px; color:var(–soft); }
+.prog-pct { font-size:12px; font-weight:700; }
+.prog-track { height:6px; background:rgba(255,255,255,.06); border-radius:10px; overflow:hidden; }
+.prog-fill { height:100%; border-radius:10px; width:0; transition:width 1.5s cubic-bezier(.4,0,.2,1); }
+.chips { display:flex; flex-wrap:wrap; gap:5px; margin-top:11px; }
+.chip { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.09); border-radius:20px; padding:3px 9px; font-size:11px; color:var(–soft); transition:all .2s; }
+.chip:hover { background:rgba(212,168,67,.1); border-color:rgba(212,168,67,.3); color:var(–gold-light); }
+.cdetails { max-height:0; overflow:hidden; transition:max-height .5s ease,opacity .3s; opacity:0; }
+.cdetails.open { max-height:600px; opacity:1; }
+.divider { height:1px; background:linear-gradient(90deg,transparent,var(–border),transparent); margin:13px 0; }
+.ditem { display:flex; align-items:flex-start; gap:9px; margin-bottom:9px; font-size:13px; color:var(–soft); line-height:1.5; }
+.ditem .di { width:18px; height:18px; border-radius:50%; background:rgba(212,168,67,.1); border:1px solid rgba(212,168,67,.3); display:flex; align-items:center; justify-content:center; font-size:9px; flex-shrink:0; margin-top:2px; }
+.innov { display:flex; align-items:flex-start; gap:7px; background:linear-gradient(135deg,rgba(212,168,67,.12),rgba(212,168,67,.04)); border:1px solid rgba(212,168,67,.35); border-radius:10px; padding:10px 12px; font-size:12px; color:var(–gold-light); margin-top:11px; }
+.toggle-lbl { margin-top:11px; font-size:11px; opacity:.55; text-align:center; cursor:pointer; }
+
+/* PDF UPLOAD */
+.pdf-zone { margin-top:13px; border:2px dashed rgba(212,168,67,.28); border-radius:12px; padding:13px; text-align:center; cursor:pointer; transition:all .3s; background:rgba(212,168,67,.03); position:relative; }
+.pdf-zone:hover, .pdf-zone.drag-over { border-color:var(–gold); background:rgba(212,168,67,.08); }
+.pdf-zone input { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
+.pdf-zone-label { display:flex; align-items:center; justify-content:center; gap:8px; font-size:12px; color:var(–soft); pointer-events:none; }
+.pdf-zone-label strong { color:var(–gold-light); display:block; font-size:13px; }
+.pdf-list { margin-top:9px; display:flex; flex-direction:column; gap:7px; }
+.pdf-item { display:flex; align-items:center; gap:9px; background:rgba(212,168,67,.06); border:1px solid rgba(212,168,67,.18); border-radius:10px; padding:8px 11px; }
+.pdf-info { flex:1; min-width:0; }
+.pdf-name { font-size:12px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pdf-size { font-size:11px; color:var(–soft); margin-top:1px; }
+.pdf-acts { display:flex; gap:5px; flex-shrink:0; }
+.pab { width:26px; height:26px; border-radius:7px; border:none; cursor:pointer; font-size:12px; display:flex; align-items:center; justify-content:center; transition:all .2s; }
+.pab.view { background:rgba(26,111,160,.2); color:#6DBFFF; }
+.pab.view:hover { background:rgba(26,111,160,.4); }
+.pab.del { background:rgba(192,57,43,.2); color:#FF7B6B; }
+.pab.del:hover { background:rgba(192,57,43,.4); }
+.pdf-count { display:inline-flex; align-items:center; gap:5px; background:rgba(212,168,67,.12); border:1px solid rgba(212,168,67,.3); border-radius:20px; padding:3px 10px; font-size:11px; color:var(–gold-light); margin-top:7px; }
+
+/* ====== TOOL SECTIONS ====== */
+.tool-card { background:var(–bg-card); border:1px solid var(–border); border-radius:22px; padding:28px; margin-bottom:22px; }
+.tool-header { display:flex; align-items:center; gap:14px; margin-bottom:22px; }
+.tool-icon { width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:24px; flex-shrink:0; }
+.tool-title { font-size:18px; font-weight:800; }
+.tool-sub { font-size:13px; color:var(–soft); margin-top:3px; }
+
+/* PLC */
+.plc-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; }
+.plc-member { background:var(–bg-card2); border:1px solid var(–border); border-radius:14px; padding:16px; text-align:center; transition:all .3s; }
+.plc-member:hover { border-color:var(–gold); transform:translateY(-3px); }
+.plc-avatar { width:52px; height:52px; border-radius:50%; margin:0 auto 10px; display:flex; align-items:center; justify-content:center; font-size:24px; border:2px solid var(–border); }
+.plc-name { font-size:13px; font-weight:700; margin-bottom:3px; }
+.plc-role { font-size:11px; color:var(–soft); }
+.plc-status { display:inline-block; margin-top:8px; width:8px; height:8px; border-radius:50%; background:var(–emerald-light); box-shadow:0 0 8px var(–emerald-light); animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.3)} }
+.plc-session { background:linear-gradient(135deg,rgba(13,122,95,.1),rgba(13,122,95,.05)); border:1px solid rgba(13,122,95,.3); border-radius:14px; padding:18px; margin-top:18px; }
+.plc-form { display:grid; gap:12px; margin-top:14px; }
+.plc-input { background:rgba(255,255,255,.05); border:1px solid var(–border); border-radius:10px; padding:10px 14px; color:var(–text); font-family:‘Cairo’,sans-serif; font-size:13px; width:100%; outline:none; transition:border .2s; }
+.plc-input:focus { border-color:var(–gold); }
+.plc-input::placeholder { color:var(–soft); }
+.btn-gold { background:linear-gradient(135deg,var(–gold-dark),var(–gold)); border:none; border-radius:12px; padding:11px 22px; color:#fff; font-family:‘Cairo’,sans-serif; font-size:14px; font-weight:700; cursor:pointer; transition:all .3s; display:inline-flex; align-items:center; gap:7px; }
+.btn-gold:hover { transform:translateY(-2px); box-shadow:0 10px 25px rgba(212,168,67,.4); }
+.plc-log { margin-top:16px; display:flex; flex-direction:column; gap:9px; max-height:240px; overflow-y:auto; }
+.plc-log::-webkit-scrollbar { width:4px; }
+.plc-log::-webkit-scrollbar-track { background:transparent; }
+.plc-log::-webkit-scrollbar-thumb { background:var(–border); border-radius:4px; }
+.session-entry { background:rgba(255,255,255,.03); border:1px solid var(–border); border-radius:10px; padding:12px 14px; }
+.se-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+.se-title { font-size:13px; font-weight:700; }
+.se-date { font-size:11px; color:var(–soft); }
+.se-note { font-size:12px; color:var(–soft); line-height:1.5; }
+
+/* PARENT REPORT */
+.parent-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.student-select { background:rgba(255,255,255,.05); border:1px solid var(–border); border-radius:12px; padding:12px 16px; color:var(–text); font-family:‘Cairo’,sans-serif; font-size:13px; width:100%; outline:none; cursor:pointer; }
+.report-preview { background:linear-gradient(135deg,rgba(26,111,160,.08),rgba(26,111,160,.03)); border:1px solid rgba(26,111,160,.3); border-radius:16px; padding:22px; }
+.rp-header { display:flex; align-items:center; gap:14px; margin-bottom:18px; }
+.rp-avatar { width:56px; height:56px; border-radius:50%; background:linear-gradient(135deg,var(–sapphire),#2980B9); display:flex; align-items:center; justify-content:center; font-size:26px; }
+.rp-name { font-size:16px; font-weight:800; }
+.rp-date { font-size:12px; color:var(–soft); }
+.skill-bars { display:flex; flex-direction:column; gap:10px; margin:16px 0; }
+.skill-row { display:grid; grid-template-columns:100px 1fr 40px; align-items:center; gap:10px; }
+.skill-name { font-size:12px; color:var(–soft); }
+.skill-bar { height:8px; background:rgba(255,255,255,.06); border-radius:10px; overflow:hidden; }
+.skill-fill { height:100%; border-radius:10px; }
+.skill-pct { font-size:12px; font-weight:700; text-align:left; }
+.rp-note { background:rgba(255,255,255,.04); border-radius:10px; padding:12px; font-size:13px; color:var(–soft); line-height:1.7; margin-top:12px; }
+.rp-actions { display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; }
+.btn-sm { background:rgba(255,255,255,.07); border:1px solid var(–border); border-radius:10px; padding:9px 16px; color:var(–text); font-family:‘Cairo’,sans-serif; font-size:12px; cursor:pointer; transition:all .2s; }
+.btn-sm:hover { border-color:var(–gold); color:var(–gold-light); }
+.parent-list { display:flex; flex-direction:column; gap:9px; max-height:360px; overflow-y:auto; }
+.parent-list::-webkit-scrollbar { width:3px; }
+.parent-list::-webkit-scrollbar-thumb { background:var(–border); border-radius:3px; }
+.pr-item { display:flex; align-items:center; gap:12px; background:var(–bg-card2); border:1px solid var(–border); border-radius:12px; padding:12px 14px; cursor:pointer; transition:all .25s; }
+.pr-item:hover { border-color:rgba(26,111,160,.5); }
+.pr-item.selected { border-color:#1A6FA0; background:rgba(26,111,160,.08); }
+.pr-av { width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:18px; background:rgba(26,111,160,.15); }
+.pr-info { flex:1; }
+.pr-name { font-size:13px; font-weight:700; }
+.pr-level { font-size:11px; margin-top:2px; }
+
+/* EARLY WARNING */
+.ew-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.risk-table { width:100%; border-collapse:collapse; }
+.risk-table th { background:rgba(212,168,67,.08); padding:10px 14px; text-align:right; font-size:12px; color:var(–gold-light); border-bottom:1px solid var(–border); }
+.risk-table td { padding:10px 14px; font-size:13px; border-bottom:1px solid rgba(255,255,255,.04); }
+.risk-badge { display:inline-flex; align-items:center; gap:5px; border-radius:20px; padding:3px 10px; font-size:11px; font-weight:700; }
+.risk-high { background:rgba(192,57,43,.2); color:#FF7B6B; border:1px solid rgba(192,57,43,.4); }
+.risk-mid { background:rgba(212,168,67,.2); color:var(–gold-light); border:1px solid rgba(212,168,67,.4); }
+.risk-low { background:rgba(13,122,95,.2); color:#4ECBA0; border:1px solid rgba(13,122,95,.4); }
+.risk-dot { width:6px; height:6px; border-radius:50%; }
+.risk-high .risk-dot { background:#FF7B6B; }
+.risk-mid .risk-dot { background:var(–gold); }
+.risk-low .risk-dot { background:#4ECBA0; }
+.ew-chart { background:var(–bg-card2); border:1px solid var(–border); border-radius:14px; padding:20px; }
+.bar-chart { display:flex; align-items:flex-end; gap:8px; height:140px; margin-top:12px; }
+.bc-bar-wrap { flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; }
+.bc-bar { width:100%; border-radius:6px 6px 0 0; transition:height .8s cubic-bezier(.4,0,.2,1); position:relative; cursor:pointer; }
+.bc-bar:hover { filter:brightness(1.2); }
+.bc-label { font-size:10px; color:var(–soft); text-align:center; }
+.bc-val { font-size:11px; font-weight:700; text-align:center; }
+
+/* KPI */
+.kpi-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; }
+.kpi-card { background:var(–bg-card2); border:1px solid var(–border); border-radius:16px; padding:18px; position:relative; overflow:hidden; transition:all .3s; }
+.kpi-card:hover { border-color:rgba(212,168,67,.4); transform:translateY(-3px); }
+.kpi-icon { font-size:28px; margin-bottom:10px; }
+.kpi-label { font-size:12px; color:var(–soft); margin-bottom:5px; }
+.kpi-value { font-size:26px; font-weight:900; color:var(–gold-light); }
+.kpi-target { font-size:11px; color:var(–soft); margin-top:4px; }
+.kpi-mini-bar { height:4px; background:rgba(255,255,255,.06); border-radius:4px; margin-top:10px; overflow:hidden; }
+.kpi-mini-fill { height:100%; border-radius:4px; background:linear-gradient(90deg,var(–gold-dark),var(–gold-light)); }
+.kpi-trend { position:absolute; top:14px; left:14px; font-size:18px; }
+
+/* AI MIRROR */
+.mirror-container { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.mirror-box { background:var(–bg-card2); border:1px solid var(–border); border-radius:16px; padding:22px; }
+.skill-selector { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+.sk-btn { background:rgba(255,255,255,.05); border:1px solid var(–border); border-radius:20px; padding:7px 14px; font-family:‘Cairo’,sans-serif; font-size:12px; color:var(–soft); cursor:pointer; transition:all .2s; }
+.sk-btn:hover, .sk-btn.active { background:rgba(212,168,67,.12); border-color:var(–gold); color:var(–gold-light); }
+.record-btn { width:80px; height:80px; border-radius:50%; border:3px solid var(–gold); background:rgba(212,168,67,.1); cursor:pointer; font-size:32px; display:flex; align-items:center; justify-content:center; margin:0 auto 16px; transition:all .3s; }
+.record-btn:hover { background:rgba(212,168,67,.2); box-shadow:0 0 30px rgba(212,168,67,.3); }
+.record-btn.recording { background:rgba(192,57,43,.2); border-color:#C0392B; animation:recordPulse 1s infinite; }
+@keyframes recordPulse { 0%,100%{box-shadow:0 0 0 0 rgba(192,57,43,.4)} 50%{box-shadow:0 0 0 15px rgba(192,57,43,0)} }
+.wave { display:flex; align-items:center; justify-content:center; gap:3px; height:40px; margin:0 0 16px; }
+.wave-bar { width:4px; border-radius:4px; background:var(–gold); opacity:.4; animation:waveanim var(–wd,0.8s) ease-in-out infinite; }
+@keyframes waveanim { 0%,100%{height:6px;opacity:.3} 50%{height:30px;opacity:1} }
+.eval-result { background:rgba(255,255,255,.04); border:1px solid var(–border); border-radius:12px; padding:16px; }
+.cefr-badge { display:inline-flex; align-items:center; gap:8px; background:linear-gradient(135deg,var(–gold-dark),var(–gold)); border-radius:10px; padding:8px 16px; font-size:16px; font-weight:900; color:#fff; margin-bottom:12px; }
+.eval-skills { display:flex; flex-direction:column; gap:8px; }
+.es-row { display:grid; grid-template-columns:80px 1fr 36px; align-items:center; gap:8px; font-size:12px; }
+.mirror-history { display:flex; flex-direction:column; gap:9px; max-height:300px; overflow-y:auto; }
+.mirror-history::-webkit-scrollbar { width:3px; }
+.mirror-history::-webkit-scrollbar-thumb { background:var(–border); border-radius:3px; }
+.mh-item { background:rgba(255,255,255,.04); border:1px solid var(–border); border-radius:10px; padding:12px; }
+.mh-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:5px; }
+.mh-name { font-size:13px; font-weight:700; }
+.mh-date { font-size:11px; color:var(–soft); }
+.mh-scores { display:flex; gap:8px; flex-wrap:wrap; }
+.mh-score { font-size:11px; background:rgba(212,168,67,.1); border-radius:6px; padding:2px 8px; color:var(–gold-light); }
+
+/* BEHAVIOR POINTS */
+.behavior-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.student-card { background:var(–bg-card2); border:1px solid var(–border); border-radius:14px; padding:16px; display:flex; align-items:center; gap:14px; transition:all .3s; cursor:pointer; }
+.student-card:hover { border-color:rgba(212,168,67,.4); }
+.student-card.selected-s { border-color:var(–gold); background:rgba(212,168,67,.05); }
+.std-av { width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
+.std-name { font-size:13px; font-weight:700; }
+.std-pts { font-size:12px; color:var(–soft); margin-top:2px; }
+.pts-badge { font-size:18px; font-weight:900; color:var(–gold-light); margin-right:auto; }
+.behavior-actions { display:flex; gap:8px; flex-wrap:wrap; }
+.bact { background:rgba(255,255,255,.05); border:1px solid var(–border); border-radius:10px; padding:8px 14px; font-family:‘Cairo’,sans-serif; font-size:12px; color:var(–text); cursor:pointer; transition:all .2s; display:flex; align-items:center; gap:6px; }
+.bact:hover { background:rgba(212,168,67,.1); border-color:var(–gold); }
+.bact.pos { border-color:rgba(13,122,95,.4); }
+.bact.pos:hover { background:rgba(13,122,95,.15); }
+.bact.neg { border-color:rgba(192,57,43,.4); }
+.bact.neg:hover { background:rgba(192,57,43,.15); }
+.bact-pts { font-weight:700; }
+.behavior-log { max-height:220px; overflow-y:auto; display:flex; flex-direction:column; gap:7px; margin-top:14px; }
+.behavior-log::-webkit-scrollbar { width:3px; }
+.behavior-log::-webkit-scrollbar-thumb { background:var(–border); border-radius:3px; }
+.blog-item { display:flex; align-items:center; gap:10px; background:rgba(255,255,255,.03); border-radius:9px; padding:9px 12px; font-size:12px; }
+.blog-icon { font-size:16px; }
+.blog-name { font-weight:600; flex:1; }
+.blog-act { color:var(–soft); }
+.blog-pts { font-weight:700; margin-right:auto; }
+.blog-time { font-size:10px; color:var(–soft); }
+.top-students { display:flex; flex-direction:column; gap:8px; }
+.ts-item { display:flex; align-items:center; gap:10px; padding:10px 14px; background:rgba(255,255,255,.03); border-radius:10px; border:1px solid var(–border); }
+.ts-rank { width:22px; height:22px; border-radius:50%; background:linear-gradient(135deg,var(–gold-dark),var(–gold)); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:900; color:#fff; flex-shrink:0; }
+.ts-name { flex:1; font-size:13px; font-weight:600; }
+.ts-pts { font-weight:900; color:var(–gold-light); font-size:14px; }
+
+/* ANALYSIS */
+.analysis-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:18px; }
+.period-tabs { display:flex; gap:6px; margin-bottom:16px; }
+.ptab { background:rgba(255,255,255,.05); border:1px solid var(–border); border-radius:8px; padding:6px 14px; font-family:‘Cairo’,sans-serif; font-size:12px; color:var(–soft); cursor:pointer; transition:all .2s; }
+.ptab.active { background:rgba(212,168,67,.15); border-color:var(–gold); color:var(–gold-light); font-weight:700; }
+.line-chart-wrap { position:relative; height:160px; }
+.lc-canvas { width:100%; height:100%; }
+.diag-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:16px; }
+.diag-card { background:rgba(255,255,255,.04); border-radius:12px; padding:14px; text-align:center; border:1px solid var(–border); }
+.diag-icon { font-size:24px; margin-bottom:6px; }
+.diag-val { font-size:20px; font-weight:900; }
+.diag-lbl { font-size:10px; color:var(–soft); margin-top:2px; }
+
+/* PORTFOLIO */
+.portfolio-grid { display:grid; grid-template-columns:280px 1fr; gap:20px; }
+.portfolio-sidebar { display:flex; flex-direction:column; gap:10px; }
+.pf-student { background:var(–bg-card2); border:1px solid var(–border); border-radius:12px; padding:14px; cursor:pointer; transition:all .25s; display:flex; align-items:center; gap:11px; }
+.pf-student:hover { border-color:rgba(212,168,67,.4); }
+.pf-student.active-pf { border-color:var(–gold); background:rgba(212,168,67,.06); }
+.pf-av { width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:19px; }
+.pf-name { font-size:13px; font-weight:700; }
+.pf-items { font-size:11px; color:var(–soft); margin-top:2px; }
+.portfolio-main { background:var(–bg-card2); border:1px solid var(–border); border-radius:18px; padding:24px; }
+.pm-header { display:flex; align-items:center; gap:16px; margin-bottom:22px; padding-bottom:16px; border-bottom:1px solid var(–border); }
+.pm-av { width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:28px; background:linear-gradient(135deg,rgba(212,168,67,.2),rgba(13,122,95,.2)); border:2px solid rgba(212,168,67,.3); }
+.pm-name { font-size:20px; font-weight:900; }
+.pm-level { font-size:13px; color:var(–soft); margin-top:3px; }
+.pf-items-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px; }
+.pf-item-card { background:rgba(255,255,255,.04); border:1px solid var(–border); border-radius:12px; padding:14px; text-align:center; cursor:pointer; transition:all .25s; position:relative; }
+.pf-item-card:hover { border-color:rgba(212,168,67,.4); transform:translateY(-3px); }
+.pf-item-icon { font-size:28px; margin-bottom:8px; }
+.pf-item-title { font-size:12px; font-weight:600; }
+.pf-item-date { font-size:10px; color:var(–soft); margin-top:3px; }
+.pf-item-grade { position:absolute; top:8px; left:8px; background:linear-gradient(135deg,var(–gold-dark),var(–gold)); border-radius:6px; padding:2px 7px; font-size:10px; font-weight:700; color:#fff; }
+.pf-add-btn { background:rgba(212,168,67,.08); border:2px dashed rgba(212,168,67,.3); border-radius:12px; padding:14px; text-align:center; cursor:pointer; transition:all .25s; font-size:12px; color:var(–soft); }
+.pf-add-btn:hover { border-color:var(–gold); color:var(–gold-light); }
+
+/* GOLDEN FORMULA */
+.formula-card { background:linear-gradient(135deg,rgba(212,168,67,.07),rgba(13,122,95,.07)); border:1px solid rgba(212,168,67,.28); border-radius:22px; padding:32px; text-align:center; margin-bottom:22px; position:relative; overflow:hidden; }
+.formula-card::before { content:‘⭐’; position:absolute; font-size:180px; opacity:.03; top:50%; left:50%; transform:translate(-50%,-50%); pointer-events:none; }
+.formula-title { font-size:20px; font-weight:800; color:var(–gold-light); margin-bottom:22px; }
+.formula-items { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:12px; }
+.fi { background:rgba(255,255,255,.05); border:1px solid var(–border); border-radius:12px; padding:12px 18px; min-width:130px; text-align:center; transition:all .3s; }
+.fi:hover { background:rgba(212,168,67,.1); border-color:var(–gold); transform:scale(1.04); }
+.fi-icon { font-size:26px; margin-bottom:5px; }
+.fi-lbl { font-size:12px; font-weight:600; }
+.f-plus { font-size:22px; color:var(–gold); font-weight:900; }
+.f-eq { font-size:16px; font-weight:900; color:var(–gold-light); background:linear-gradient(135deg,rgba(212,168,67,.18),rgba(13,122,95,.18)); border:2px solid var(–gold); border-radius:12px; padding:12px 20px; }
+
+/* GOLDEN TEMPLATE */
+.tmpl-box { background:rgba(212,168,67,.04); border:1px dashed rgba(212,168,67,.28); border-radius:14px; padding:18px; margin-bottom:14px; font-size:14px; line-height:2.2; }
+.tmpl-blank { display:inline-block; border-bottom:2px solid var(–gold); min-width:80px; color:var(–gold-light); font-weight:700; padding:0 5px; cursor:text; outline:none; transition:background .2s; }
+.tmpl-blank:focus { background:rgba(212,168,67,.1); border-radius:4px; }
+
+/* TOAST */
+.toast { position:fixed; bottom:28px; left:50%; transform:translateX(-50%) translateY(100px); background:linear-gradient(135deg,var(–emerald),var(–emerald-light)); border-radius:14px; padding:13px 22px; font-size:14px; font-weight:600; color:#fff; z-index:9999; transition:transform .4s cubic-bezier(.4,0,.2,1); box-shadow:0 10px 28px rgba(13,122,95,.5); }
+.toast.show { transform:translateX(-50%) translateY(0); }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:var(–border); border-radius:5px; }
+
+/* RESPONSIVE */
+@media(max-width:900px) {
+.stats { grid-template-columns:repeat(3,1fr); }
+.mirror-container,.behavior-grid,.ew-grid,.parent-grid,.analysis-grid,.portfolio-grid { grid-template-columns:1fr; }
+}
+@media(max-width:600px) {
+.stats { grid-template-columns:repeat(2,1fr); }
+.tab { padding:7px 12px; font-size:12px; }
+}
+</style>
+
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="toast" id="toast"></div>
+
+<div class="wrap">
+
+<!-- HEADER -->
+
+<header>
+  <div class="badge">⭐ لوحة التميز المهني الذكية</div>
+  <h1>أداة قياس الإتقان<br><span>المعلمة المتميزة</span></h1>
+  <p class="sub">أ. نعمه | مدرسة اللغة الإنجليزية | جازان 🌟</p>
+  <div class="ring-wrap">
+    <div style="position:relative;width:190px;height:190px;">
+      <svg class="ring-svg" width="190" height="190" viewBox="0 0 190 190">
+        <defs>
+          <linearGradient id="grd" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#D4A843"/>
+            <stop offset="50%" style="stop-color:#F0C862"/>
+            <stop offset="100%" style="stop-color:#0D7A5F"/>
+          </linearGradient>
+        </defs>
+        <circle class="ring-bg" cx="95" cy="95" r="85"/>
+        <circle class="ring-fill" id="mainRing" cx="95" cy="95" r="85"/>
+      </svg>
+      <div class="ring-center">
+        <div class="ring-num" id="ringNum">0%</div>
+        <div class="ring-lbl">مستوى التميز</div>
+        <div class="ring-stars" id="ringStars"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- STATS -->
+
+<div class="stats">
+  <div class="sc"><div class="sc-icon">📊</div><div class="sc-val">11</div><div class="sc-lbl">معيار مثالي</div></div>
+  <div class="sc"><div class="sc-icon">📄</div><div class="sc-val" id="pdfCount">0</div><div class="sc-lbl">ملف PDF مرفوع</div></div>
+  <div class="sc"><div class="sc-icon">🎯</div><div class="sc-val" id="kpiScore">95%</div><div class="sc-lbl">متوسط الإتقان</div></div>
+  <div class="sc"><div class="sc-icon">💬</div><div class="sc-val" id="sessionCount">0</div><div class="sc-lbl">جلسة PLC</div></div>
+  <div class="sc"><div class="sc-icon">🏆</div><div class="sc-val">مثالي</div><div class="sc-lbl">التقدير المستهدف</div></div>
+</div>
+
+<!-- TAB NAV -->
+
+<div class="tab-nav">
+  <button class="tab active" onclick="showTab('criteria')">📋 المعايير الـ11</button>
+  <button class="tab" onclick="showTab('plc')">🤝 مجتمع PLC</button>
+  <button class="tab" onclick="showTab('parents')">👨‍👩‍👧 تقارير أولياء الأمور</button>
+  <button class="tab" onclick="showTab('warning')">⚠️ الإنذار المبكر</button>
+  <button class="tab" onclick="showTab('kpi')">📈 مؤشرات الأنشطة</button>
+  <button class="tab" onclick="showTab('mirror')">🎙️ AI English Mirror</button>
+  <button class="tab" onclick="showTab('behavior')">⭐ نقاط السلوك</button>
+  <button class="tab" onclick="showTab('analysis')">🔍 تحليل النتائج</button>
+  <button class="tab" onclick="showTab('portfolio')">🗂️ ملف الإنجاز</button>
+  <button class="tab" onclick="showTab('formula')">✍️ الصيغة الذهبية</button>
+</div>
+
+<!-- ====================================================== -->
+
+<!-- TAB 1: CRITERIA -->
+
+<!-- ====================================================== -->
+
+<div class="section active" id="tab-criteria">
+  <div class="sec-title">📋 معايير التقييم الـ 11 — مستوى مثالي</div>
+  <div class="crit-grid" id="critGrid"></div>
+</div>
+
+<!-- ====================================================== -->
+
+<!-- TAB 2: PLC -->
+
+<!-- ====================================================== -->
+
+<div class="section" id="tab-plc">
+  <div class="sec-title">🤝 قيادة مجتمع التعلم المهني PLC الرقمي</div>
+  <div class="tool-card">
+    <div class="tool-header">
+      <div class="tool-icon" style="background:rgba(13,122,95,.15);border:1px solid rgba(13,122,95,.3)">🤝</div>
+      <div><div class="tool-title">أعضاء مجتمع PLC</div><div class="tool-sub">فريق التعلم المهني في المدرسة</div></div>
+    </div>
+    <div class="plc-grid" id="plcMembers"></div>
+  </div>
+  <div class="tool-card">
+    <div class="tool-header">
+      <div class="tool-icon" style="background:rgba(212,168,67,.12);border:1px solid rgba(212,168,67,.3)">📝</div>
+      <div><div class="tool-title">تسجيل جلسة PLC جديدة</div><div class="tool-sub">وثّقي كل جلسة لإثبات قيادتك</div></div>
+    </div>
+    <div class="plc-session">
+      <div class="plc-form">
+        <input class="plc-input" id="plcTopic" placeholder="موضوع الجلسة (مثال: استراتيجيات التدريس التفاضلي)">
+        <input class="plc-input" id="plcDate" type="date">
+        <input class="plc-input" id="plcAttend" placeholder="المشاركون (مثال: أ.هبة، أ.عائشة، أ.فاطمة)">
+        <textarea class="plc-input" id="plcNotes" rows="3" placeholder="ملاحظات وأبرز ما تم مناقشته..."></textarea>
+        <button class="btn-gold" onclick="addPLCSession()">💾 حفظ الجلسة</button>
+      </div>
+    </div>
+    <div style="margin-top:18px">
+      <div style="font-size:14px;font-weight:700;margin-bottom:12px;color:var(--gold-light)">📁 سجل الجلسات</div>
+      <div class="plc-log" id="plcLog"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====================================================== -->
+
+<!-- TAB 3: PARENT REPORTS -->
+
+<!-- ====================================================== -->
+
+<div class="section" id="tab-parents">
+  <div class="sec-title">👨‍👩‍👧 تقارير أولياء الأمور — فيديو وتقرير فردي</div>
+  <div class="parent-grid">
+    <div>
+      <div class="tool-card" style="margin-bottom:16px">
+        <div style="font-size:14px;font-weight:700;margin-bottom:14px;color:var(--gold-light)">👩‍🎓 اختاري الطالبة</div>
+        <div class="parent-list" id="parentList"></div>
+      </div>
+    </div>
+    <div>
+      <div class="tool-card" id="reportPreviewCard">
+        <div class="report-preview" id="reportPreview">
+          <div style="text-align:center;padding:30px;color:var(--soft)">
+            <div style="font-size:40px;margin-bottom:12px">👆</div>
+            اختاري طالبة من القائمة لعرض تقريرها
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====================================================== -->
+
+<!-- TAB 4: EARLY WARNING -->
+
+<!-- ====================================================== -->
+
+<div class="section" id="tab-warning">
+  <div class="sec-title">⚠️ نظام الإنذار المبكر — الطالبات المعرضات للتعثر</div>
+  <div class="ew-grid">
+    <div class="tool-card">
+      <div style="font-size:14px;font-weight:700;margin-bottom:14px;color:var(--gold-light)">📊 مستويات الخطر</div>
+      <table class="risk-table">
+        <thead>
+          <tr><th>الطالبة</th><th>المعدل</th><th>الحضور</th><th>الخطر</th></tr>
+        </thead>
+        <tbody id="riskTable"></tbody>
+      </table>
+    </div>
+    <div>
+      <div class="ew-chart tool-card" style="margin-bottom:16px">
+        <div style="font-size:14px;font-weight:700;color:var(--gold-light)">📈 توزيع مستويات الخطر</div>
+        <div class="bar-chart" id="riskBarChart"></div>
+      </div>
+      <div class="tool-card">
+        <div style="font-size:14px;font-weight:700;margin-bottom:12px;color:var(--gold-light)">💡 خطوات التدخل المقترحة</div>
+        <div style="display:flex;flex-direction:column;gap:9px" id="interventions"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====================================================== -->
+
+<!-- TAB 5: KPI -->
+
+<!-- ====================================================== -->
+
+<div class="section" id="tab-kpi">
+  <div class="sec-title">📈 مؤشرات قياس الأنشطة — ربط كل نشاط بمؤشر</div>
+  <div class="kpi-grid" id="kpiGrid"></div>
+</div>
+
+<!-- ====================================================== -->
+
+<!-- TAB 6: AI MIRROR -->
+
+<!-- ====================================================== -->
+
+<div class="section" id="tab-mirror">
+  <div class="sec-title">🎙️ AI English Mirror — تقييم النطق فورياً</div>
+  <div class="mirror-container">
+    <div class="mirror-box">
+      <div style="font-size:14px;font-weight:700;margin-bottom:14px;color:var(--gold-light)">اختاري المهارة</div>
+      <div class="skill-selector" id="skillSelector"></div>
+      <div style="font-size:14px;font-weight:700;margin:16px 0 12px;color:var(--gold-light)">اختاري الطالبة</div>
+      <select class="student-select" id="mirrorStudent" style="margin-bottom:16px"></select>
+      <div style="text-align:center">
+        <button class="record-btn" id="recordBtn" onclick="toggleRecord()">🎤</button>
+        <div class="wave" id="waveEl" style="visibility:hidden">
+          <div class="wave-bar" style="--wd:0.5s"></div>
+          <div class="wave-bar" style="--wd:0.7s;animation-delay:.1s"></div>
+          <div class="wave-bar" style="--wd:0.6s;animation-delay:.2s"></div>
+          <div class="wave-bar" style="--wd:0.8s;animation-delay:.3s"></div>
+          <div class="wave-bar" style="--wd:0.55s;animation-delay:.15s"></div>
+          <div class="wave-bar" style="--wd:0.65s;animation-delay:.05s"></div>
+        </div>
+        <div id="recordStatus" style="font-size:13px;color:var(--soft);margin-bottom:14px">اضغطي للبدء بالتقييم</div>
+      </div>
+      <div class="eval-result" id="evalResult" style="display:none"></div>
+    </div>
+    <div class="mirror-box">
+      <div style="font-size:14px;font-weight:700;margin-bottom:14px;color:var(--gold-light)">📋 سجل التقييمات</div>
+      <div class="mirror-history" id="mirrorHistory"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====================================================== -->
+
+<!-- TAB 7: BEHAVIOR -->
+
+<!-- ====================================================== -->
+
+<div class="section" id="tab-behavior">
+  <div class="sec-title">⭐ نظام نقاط السلوك الرقمي</div>
+  <div class="behavior-grid">
+    <div>
+      <div class="tool-card">
+        <div style="font-size:14px;font-weight:700;margin-bottom:14px;color:var(--gold-light)">👩‍🎓 الطالبات</div>
+        <div id="studentsList" style="display:flex;flex-direction:column;gap:9px;max-height:280px;overflow-y:auto"></div>
+      </div>
+      <div class="tool-card" style="margin-top:16px">
+        <div style="font-size:14px;font-weight:700;margin-bottom:14px;color:var(--gold-light)">🎯 إجراءات السلوك</div>
+        <div style="font-size:12px;color:var(--soft);margin-bottom:12px" id="selectedStudentLabel">اختاري طالبة أولاً</div>
+        <div class="behavior-actions" id="behaviorActions"></div>
+      </div>
+    </div>
+    <div>
+      <div class="tool-card">
+        <div style="font-size:14px;font-weight:700;margin-bottom:14px;color:var(--gold-light)">🏆 لوحة المتصدرين</div>
+        <div class="top-students" id="topStudents"></div>
+      </div>
+      <div class="tool-card" style="margin-top:16px">
+        <div style="font-size:14px;font-weight:700;margin-bottom:14px;color:var(--gold-light)">📋 سجل النقاط</div>
+        <div class="behavior-log" id="behaviorLog"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====================================================== -->
+
+<!-- TAB 8: ANALYSIS -->
+
+<!-- ====================================================== -->
+
+<div class="section" id="tab-analysis">
+  <div class="sec-title">🔍 تحليل النتائج — يومي / أسبوعي / شهري</div>
+  <div class="tool-card" style="margin-bottom:18px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <div style="font-size:14px;font-weight:700;color:var(--gold-light)">📈 منحنى تطور الأداء</div>
+      <div class="period-tabs">
+        <button class="ptab active" onclick="setPeriod('daily',this)">يومي</button>
+        <button class="ptab" onclick="setPeriod('weekly',this)">أسبوعي</button>
+        <button class="ptab" onclick="setPeriod('monthly',this)">شهري</button>
+      </div>
+    </div>
+    <div class="line-chart-wrap">
+      <canvas id="lineChart" width="800" height="160"></canvas>
+    </div>
+  </div>
+  <div class="analysis-grid">
+    <div class="tool-card">
+      <div style="font-size:14px;font-weight:700;margin-bottom:14px;color:var(--gold-light)">📊 مستويات الطالبات</div>
+      <div class="diag-grid" id="diagGrid"></div>
+    </div>
+    <div class="tool-card">
+      <div style="font-size:14px;font-weight:700;margin-bottom:14px;color:var(--gold-light)">🎯 قرارات تعليمية</div>
+      <div id="decisionsPanel" style="display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====================================================== -->
+
+<!-- TAB 9: PORTFOLIO -->
+
+<!-- ====================================================== -->
+
+<div class="section" id="tab-portfolio">
+  <div class="sec-title">🗂️ ملف الإنجاز الرقمي — Portfolio لكل طالبة</div>
+  <div class="portfolio-grid">
+    <div>
+      <div class="tool-card">
+        <div style="font-size:14px;font-weight:700;margin-bottom:14px;color:var(--gold-light)">👩‍🎓 ملفات الطالبات</div>
+        <div class="portfolio-sidebar" id="portfolioSidebar"></div>
+      </div>
+    </div>
+    <div class="portfolio-main" id="portfolioMain">
+      <div style="text-align:center;padding:40px;color:var(--soft)">
+        <div style="font-size:48px;margin-bottom:14px">📁</div>
+        اختاري طالبة لعرض ملف إنجازها الرقمي
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====================================================== -->
+
+<!-- TAB 10: GOLDEN FORMULA -->
+
+<!-- ====================================================== -->
+
+<div class="section" id="tab-formula">
+  <div class="sec-title">✍️ الصيغة الذهبية للتوثيق</div>
+  <div class="formula-card">
+    <div class="formula-title">🔮 معادلة التقدير المثالي</div>
+    <div class="formula-items">
+      <div class="fi"><div class="fi-icon">💡</div><div class="fi-lbl">فكرة مبتكرة</div></div>
+      <span class="f-plus">+</span>
+      <div class="fi"><div class="fi-icon">📱</div><div class="fi-lbl">دليل رقمي</div></div>
+      <span class="f-plus">+</span>
+      <div class="fi"><div class="fi-icon">📈</div><div class="fi-lbl">قياس الأثر</div></div>
+      <span class="f-plus">+</span>
+      <div class="fi"><div class="fi-icon">🔄</div><div class="fi-lbl">استدامة</div></div>
+      <span class="f-eq">= ⭐ مثالي</span>
+    </div>
+  </div>
+  <div class="tool-card">
+    <div style="font-size:16px;font-weight:800;color:var(--gold-light);margin-bottom:6px">📝 نموذج الصيغة الذهبية</div>
+    <div style="font-size:12px;color:var(--soft);margin-bottom:18px">انقري على الفراغات لتعبئتها، ثم انسخي للملف المهني</div>
+    <div class="tmpl-box">
+      تم تطبيق استراتيجية 
+      <span class="tmpl-blank" contenteditable="true" id="t1" placeholder="___">___</span>
+      بناءً على تحليل بيانات 
+      <span class="tmpl-blank" contenteditable="true" id="t2">___</span>
+      ، مما أدى إلى تحسن بنسبة 
+      <span class="tmpl-blank" contenteditable="true" id="t3">___</span>
+      في 
+      <span class="tmpl-blank" contenteditable="true" id="t4">___</span>
+      ، وتم توثيق الأثر عبر 
+      <span class="tmpl-blank" contenteditable="true" id="t5">___</span>
+      .
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn-gold" onclick="copyFormula()">📋 نسخ الصيغة</button>
+      <button class="btn-gold" onclick="clearFormula()" style="background:rgba(255,255,255,.07);border:1px solid var(--border);color:var(--text);box-shadow:none">🗑️ مسح</button>
+    </div>
+    <div style="margin-top:28px">
+      <div style="font-size:15px;font-weight:800;color:var(--gold-light);margin-bottom:14px">💾 صيغ محفوظة</div>
+      <div id="savedFormulas" style="display:flex;flex-direction:column;gap:9px"></div>
+    </div>
+  </div>
+  <div class="tool-card">
+    <div style="font-size:16px;font-weight:800;color:var(--gold-light);margin-bottom:16px">📋 نماذج جاهزة لكل معيار</div>
+    <div id="formulaTemplates" style="display:flex;flex-direction:column;gap:10px"></div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+// ==================== DATA ====================
+const STUDENTS = [
+  {name:'سارة أحمد',emoji:'👩',level:'متقدمة',scores:{speaking:88,writing:92,reading:95,listening:85,grammar:90,vocab:87},attendance:96,avg:89.5},
+  {name:'نورة محمد',emoji:'👩‍🦱',level:'متوسطة',scores:{speaking:70,writing:75,reading:72,listening:68,grammar:73,vocab:71},attendance:88,avg:71.5},
+  {name:'ريم علي',emoji:'👩‍🦰',level:'متقدمة',scores:{speaking:85,writing:88,reading:90,listening:82,grammar:86,vocab:83},attendance:95,avg:85.7},
+  {name:'لمى سالم',emoji:'🧕',level:'ضعيفة',scores:{speaking:52,writing:58,reading:55,listening:50,grammar:54,vocab:51},attendance:72,avg:53.3},
+  {name:'هند عبدالله',emoji:'👩‍🦳',level:'متوسطة',scores:{speaking:78,writing:80,reading:76,listening:74,grammar:79,vocab:77},attendance:91,avg:77.3},
+  {name:'دانة خالد',emoji:'👧',level:'ضعيفة',scores:{speaking:45,writing:50,reading:48,listening:44,grammar:47,vocab:46},attendance:65,avg:46.7},
+  {name:'أميرة ناصر',emoji:'👩‍🎓',level:'متقدمة',scores:{speaking:92,writing:94,reading:96,listening:90,grammar:93,vocab:91},attendance:98,avg:92.7},
+  {name:'شيماء فهد',emoji:'👩‍🏫',level:'متوسطة',scores:{speaking:74,writing:77,reading:73,listening:71,grammar:76,vocab:72},attendance:85,avg:73.8},
+];
+
+const CRITERIA = [
+  {num:'01',title:'أداء الواجبات الوظيفية',sub:'القدوة والابتكار والتميز',icon:'🎯',color:'#D4A843',bg:'rgba(212,168,67,.12)',score:95,evidence:['Dashboard ذاتي','تقارير شهرية','شهادات شكر'],innov:'لوحة إنجاز رقمية تتبع الأداء الذاتي',details:['بناء نظام رقمي لمتابعة المهام','نشر تقارير إنجاز شهرية بالبيانات','ربط الأهداف بمؤشرات قياس واضحة']},
+  {num:'02',title:'التفاعل مع المجتمع المهني',sub:'القدوة والابتكار',icon:'🤝',color:'#12A87F',bg:'rgba(18,168,127,.12)',score:92,evidence:['ورش PLC','تسجيل جلسات','موارد مفتوحة'],innov:'قيادة مجتمع PLC رقمي → راجع تبويب PLC',details:['قيادة جلسات PLC أسبوعية','مشاركة موارد تعليمية باسمك','توثيق كل جلسة تدريبية']},
+  {num:'03',title:'التفاعل مع أولياء الأمور',sub:'القدوة والابتكار',icon:'👨‍👩‍👧',color:'#1A6FA0',bg:'rgba(26,111,160,.12)',score:90,evidence:['تقارير فردية','قناة تواصل','فيديو تقدم'],innov:'تقرير فيديو لكل ولي أمر → راجع تبويب التقارير',details:['إرسال تقارير تقدم شهرية','قناة واتساب تربوية منظمة','متابعة فورية للحضور']},
+  {num:'04',title:'التنويع في استراتيجيات التدريس',sub:'تنويع ثري ومبتكر',icon:'🎨',color:'#7B3FA5',bg:'rgba(123,63,165,.12)',score:98,evidence:['Learning Stations','Flipped Class','Gamification'],innov:'دمج HOTS+STEM+AI في كل درس موثق',details:['Learning Stations في كل حصة','Flipped Classroom مع محتوى مسجل','Gamification لتحفيز المشاركة']},
+  {num:'05',title:'تحسين نتائج المتعلمين',sub:'توظيف احترافي للبيانات',icon:'📈',color:'#C0392B',bg:'rgba(192,57,43,.12)',score:96,evidence:['تحليل نتائج','خطط علاجية','قياس أثر'],innov:'نظام إنذار مبكر → راجع تبويب الإنذار',details:['تحليل أسبوعي بالرسوم البيانية','خطط علاجية فردية بالبيانات','تتبع تقدم كل طالبة رقمياً']},
+  {num:'06',title:'إعداد وتنفيذ خطة التعلم',sub:'خطة متكاملة ومرنة',icon:'📋',color:'#D4A843',bg:'rgba(212,168,67,.12)',score:97,evidence:['أهداف SMART','مرونة التعديل','ربط بمؤشرات'],innov:'كل نشاط بمؤشر قياس → راجع تبويب المؤشرات',details:['خطة مبنية على بيانات المتعلمين','أهداف SMART دقيقة ومتمايزة','دمج التقنيات بفاعلية عالية']},
+  {num:'07',title:'توظيف تقنيات ووسائل التعلم',sub:'توظيف مبتكر واحترافي',icon:'💻',color:'#12A87F',bg:'rgba(18,168,127,.12)',score:99,evidence:['AI English Mirror','واقع معزز','ألعاب تعليمية'],innov:'تقييم النطق فورياً → راجع تبويب AI Mirror',details:['اختيار التقنية حسب الهدف','AI Mirror لتقييم المهارات','قياس أثر التقنية على التحصيل']},
+  {num:'08',title:'تهيئة البيئة التعليمية',sub:'بيئة جاذبة وآمنة ومحفزة',icon:'🏫',color:'#1A6FA0',bg:'rgba(26,111,160,.12)',score:93,evidence:['زوايا تعلم','لوحات ذكية','Portfolio'],innov:'زوايا تعلم تفاعلية لكل مهارة لغوية',details:['زوايا (قراءة-كتابة-نطق)','لوحات تحفيزية تُغيَّر أسبوعياً','بيئة آمنة تشجع المشاركة']},
+  {num:'09',title:'الإدارة الصفية',sub:'إدارة احترافية قائمة على التمكين',icon:'⚖️',color:'#7B3FA5',bg:'rgba(123,63,165,.12)',score:94,evidence:['نظام نقاط','تعزيز إيجابي','قواعد مشتركة'],innov:'نظام نقاط السلوك → راجع تبويب النقاط',details:['قواعد صفية مشتركة بناها الطالبات','نظام تعزيز إيجابي رقمي','معالجة ذكية للسلوكيات']},
+  {num:'10',title:'تحليل نتائج المتعلمين',sub:'تحليل احترافي قائم على البيانات',icon:'🔍',color:'#C0392B',bg:'rgba(192,57,43,.12)',score:96,evidence:['تحليل يومي/أسبوعي/شهري','تقارير رسومية','قرارات بيانية'],innov:'تحليل يومي وأسبوعي وشهري → راجع تحليل النتائج',details:['تحليل يومي للنتائج','تقارير رسومية وبيانية','تغيير الاستراتيجية بالبيانات']},
+  {num:'11',title:'تنوع أساليب التقويم',sub:'تنوع احترافي ومبتكر',icon:'📐',color:'#D4A843',bg:'rgba(212,168,67,.12)',score:97,evidence:['تقويم قبلي','تكويني','ختامي','Portfolio'],innov:'ملف إنجاز رقمي Portfolio → راجع تبويب الإنجاز',details:['تقويم قبلي لتشخيص المستوى','تقويم تكويني مستمر','Portfolio رقمي لكل طالبة']},
+];
+
+const PLC_MEMBERS = [
+  {name:'أ.هبة سام',role:'مديرة المدرسة',emoji:'👩‍💼'},
+  {name:'أ.عائشة عواجي',role:'وكيلة المدرسة',emoji:'👩‍🏫'},
+  {name:'أ.فاطمة الحربي',role:'مرشدة طلابية',emoji:'👩‍⚕️'},
+  {name:'أ.فاطمة جابر',role:'مرشدة طلابية',emoji:'👩‍⚕️'},
+  {name:'أ.هجر سميلي',role:'إداري',emoji:'👩‍💻'},
+  {name:'أ.نعمه',role:'قائدة PLC 🌟',emoji:'⭐'},
+];
+
+const SKILLS = ['النطق 🗣️','الكتابة ✍️','القراءة 📖','الاستماع 👂','القواعد 📏','المفردات 📚'];
+const CEFR = ['A1','A2','B1','B2','C1','C2'];
+
+const KPI_DATA = [
+  {icon:'📚',label:'استراتيجيات مستخدمة',val:'12',target:'الهدف: 8+',pct:100,trend:'📈'},
+  {icon:'🎯',label:'نسبة تحقيق الأهداف',val:'94%',target:'الهدف: 80%+',pct:94,trend:'📈'},
+  {icon:'👥',label:'نسبة مشاركة الطالبات',val:'87%',target:'الهدف: 75%+',pct:87,trend:'📈'},
+  {icon:'📊',label:'تحسن متوسط الدرجات',val:'+18%',target:'من بداية العام',pct:78,trend:'📈'},
+  {icon:'📋',label:'خطط علاجية مكتملة',val:'24',target:'الهدف: 20+',pct:100,trend:'✅'},
+  {icon:'🤝',label:'جلسات PLC منجزة',val:()=>plcSessions.length.toString(),target:'مستمر',pct:80,trend:'🔄'},
+  {icon:'📩',label:'تقارير أولياء الأمور',val:'8',target:'شهرياً',pct:100,trend:'✅'},
+  {icon:'💻',label:'أدوات تقنية موظفة',val:'7',target:'الهدف: 5+',pct:100,trend:'📈'},
+];
+
+const FORMULA_TEMPLATES = [
+  {bnd:'أداء الواجبات',text:'تم تطبيق استراتيجية Dashboard الرقمي بناءً على تحليل بيانات أداء المعلمة، مما أدى إلى تحسن بنسبة 25% في الإنجاز المهني، وتم توثيق الأثر عبر تقارير شهرية رقمية.'},
+  {bnd:'التدريس',text:'تم تطبيق استراتيجية Learning Stations بناءً على تحليل بيانات مستويات الطالبات، مما أدى إلى تحسن بنسبة 30% في التفاعل، وتم توثيق الأثر عبر ملاحظات ميدانية وتقييمات قبلية-بعدية.'},
+  {bnd:'التقنية',text:'تم توظيف AI English Mirror بناءً على تحليل بيانات مهارات النطق، مما أدى إلى تحسن بنسبة 22% في الطلاقة اللغوية، وتم توثيق الأثر عبر تقارير CEFR الفردية.'},
+  {bnd:'تحسين النتائج',text:'تم تطبيق نظام الإنذار المبكر بناءً على تحليل بيانات الحضور والدرجات، مما أدى إلى تراجع نسبة الرسوب بمقدار 40%، وتم توثيق الأثر عبر مقارنة نتائج الفصلين.'},
+  {bnd:'التقويم',text:'تم تطبيق ملف الإنجاز الرقمي بناءً على تحليل بيانات التقويم التكويني، مما أدى إلى تحسن بنسبة 35% في التعلم الذاتي، وتم توثيق الأثر عبر Portfolio رقمي موثق.'},
+];
+
+// ==================== STATE ====================
+let plcSessions = [];
+let behaviorData = STUDENTS.map(s=>({...s,points:Math.floor(Math.random()*80)+20,log:[]}));
+let selectedStudent = null;
+let mirrorHistory = [];
+let pdfStore = {};
+let isRecording = false;
+let selectedSkill = 0;
+let currentPeriod = 'daily';
+let portfolioStudent = null;
+let savedFormulas = [];
+let portfolioData = STUDENTS.map(s=>({...s,items:[
+  {title:'مهمة كتابية',icon:'✍️',date:'2026-01-15',grade:'A'},
+  {title:'تسجيل نطق',icon:'🎤',date:'2026-02-01',grade:'B+'},
+  {title:'اختبار قراءة',icon:'📖',date:'2026-02-10',grade:'A+'},
+]}));
+
+// ==================== INIT ====================
+function init() {
+  makeStars();
+  animateRing();
+  buildCriteria();
+  buildPLC();
+  buildParents();
+  buildWarning();
+  buildKPI();
+  buildMirror();
+  buildBehavior();
+  buildAnalysis();
+  buildPortfolio();
+  buildFormula();
+}
+
+// STARS
+function makeStars(){
+  const el=document.getElementById('stars');
+  for(let i=0;i<50;i++){
+    const s=document.createElement('div');s.className='star';
+    const sz=Math.random()*2.5+0.5;
+    s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${sz}px;height:${sz}px;--d:${Math.random()*4+2}s;--o:${Math.random()*.5+.2};animation-delay:${Math.random()*5}s`;
+    el.appendChild(s);
+  }
+}
+
+// RING
+function animateRing(){
+  const avg=Math.round(CRITERIA.reduce((s,c)=>s+c.score,0)/CRITERIA.length);
+  const ring=document.getElementById('mainRing');
+  const circ=2*Math.PI*85; // r=85
+  setTimeout(()=>{
+    ring.style.strokeDasharray=circ;
+    ring.style.strokeDashoffset=circ;
+    ring.style.strokeDashoffset=circ-(avg/100*circ);
+    let c=0;const step=avg/60;
+    const t=setInterval(()=>{c=Math.min(c+step,avg);document.getElementById('ringNum').textContent=Math.round(c)+'%';if(c>=avg)clearInterval(t);},30);
+    const stars=document.getElementById('ringStars');
+    for(let i=0;i<5;i++){const s=document.createElement('span');s.className='rstar';s.textContent='⭐';s.style.animationDelay=(1.5+i*.15)+'s';stars.appendChild(s);}
+  },600);
+}
+
+// TOAST
+function toast(msg,color='var(--emerald)'){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.style.background=`linear-gradient(135deg,${color},${color}cc)`;
+  el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2800);
+}
+
+// TABS
+function showTab(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  event.target.classList.add('active');
+  if(id==='analysis')drawLineChart();
+  if(id==='kpi')buildKPI();
+}
+
+// ==================== CRITERIA ====================
+function buildCriteria(){
+  const grid=document.getElementById('critGrid');
+  CRITERIA.forEach((c,i)=>{
+    const card=document.createElement('div');
+    card.className='ccard';card.style.animationDelay=(i*.06)+'s';
+    if(!pdfStore[i])pdfStore[i]=[];
+    card.innerHTML=`
+      <div class="cglow" style="background:${c.color}"></div>
+      <div class="ch">
+        <div class="cicon" style="background:${c.bg};border:1px solid ${c.color}33">${c.icon}</div>
+        <div style="flex:1">
+          <div class="cnum">المعيار ${c.num}</div>
+          <div class="ctitle">${c.title}</div>
+        </div>
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--gold-light);box-shadow:0 0 8px var(--gold);display:inline-block;animation:pulse 2s infinite"></span>
+      </div>
+      <div class="csub" style="color:${c.color}">${c.sub}</div>
+      <div class="prog-hd"><span class="prog-lbl">مستوى الإتقان</span><span class="prog-pct" style="color:${c.color}">${c.score}%</span></div>
+      <div class="prog-track"><div class="prog-fill" style="background:linear-gradient(90deg,${c.color}99,${c.color})" data-p="${c.score}"></div></div>
+      <div class="chips">${c.evidence.map(e=>`<span class="chip">📌 ${e}</span>`).join('')}</div>
+      <div class="cdetails" id="cd${i}">
+        <div class="divider"></div>
+        ${c.details.map(d=>`<div class="ditem"><div class="di">✓</div><span>${d}</span></div>`).join('')}
+        <div class="innov"><span>💡</span><span>${c.innov}</span></div>
+        <div class="divider"></div>
+        <div style="font-size:12px;font-weight:700;color:var(--gold-light);margin-bottom:9px">📄 رفع ملف دليل PDF</div>
+        <div class="pdf-zone" id="dz${i}" onclick="event.stopPropagation()">
+          <input type="file" accept="application/pdf" multiple id="pf${i}" onchange="handlePDF(event,${i})" onclick="event.stopPropagation()">
+          <div class="pdf-zone-label">
+            <span style="font-size:22px">📄</span>
+            <div><strong>ارفعي الدليل هنا</strong>اسحبي أو انقري للاختيار (PDF)</div>
+          </div>
+        </div>
+        <div class="pdf-list" id="pl${i}"></div>
+      </div>
+      <div class="toggle-lbl" style="color:${c.color}">اضغطي للتفاصيل ▼</div>
+    `;
+    card.addEventListener('click',e=>{
+      if(e.target.closest('.pdf-zone,.pdf-list,.pab'))return;
+      const det=document.getElementById('cd'+i);
+      const lbl=card.querySelector('.toggle-lbl');
+      const open=det.classList.contains('open');
+      document.querySelectorAll('.cdetails.open').forEach(d=>{d.classList.remove('open');d.closest('.ccard').classList.remove('expanded');d.closest('.ccard').querySelector('.toggle-lbl').textContent='اضغطي للتفاصيل ▼';});
+      if(!open){det.classList.add('open');card.classList.add('expanded');lbl.textContent='إغلاق ▲';}
+    });
+    // Drag drop
+    const dz=card.querySelector('.pdf-zone');
+    dz.addEventListener('dragover',e=>{e.preventDefault();e.stopPropagation();dz.classList.add('drag-over');});
+    dz.addEventListener('dragleave',e=>{e.stopPropagation();dz.classList.remove('drag-over');});
+    dz.addEventListener('drop',e=>{
+      e.preventDefault();e.stopPropagation();dz.classList.remove('drag-over');
+      Array.from(e.dataTransfer.files).filter(f=>f.type==='application/pdf').forEach(f=>addPDFFile(i,f));
+    });
+    grid.appendChild(card);
+  });
+  setTimeout(()=>document.querySelectorAll('.prog-fill').forEach(b=>b.style.width=b.dataset.p+'%'),400);
+}
+
+// PDF
+function handlePDF(e,idx){
+  e.stopPropagation();
+  Array.from(e.target.files).filter(f=>f.type==='application/pdf').forEach(f=>addPDFFile(idx,f));
+  e.target.value='';
+}
+function addPDFFile(idx,file){
+  pdfStore[idx].push({name:file.name,size:file.size,url:URL.createObjectURL(file)});
+  renderPDFList(idx);
+  updatePDFCount();
+  toast('✅ تم رفع: '+file.name);
+}
+function renderPDFList(idx){
+  const list=document.getElementById('pl'+idx);
+  if(!list)return;
+  const files=pdfStore[idx];
+  list.innerHTML=files.map((f,fi)=>`
+    <div class="pdf-item">
+      <span style="font-size:18px">📄</span>
+      <div class="pdf-info"><div class="pdf-name">${f.name}</div><div class="pdf-size">${fmtSize(f.size)}</div></div>
+      <div class="pdf-acts">
+        <button class="pab view" onclick="window.open('${f.url}','_blank');event.stopPropagation()" title="فتح">👁️</button>
+        <button class="pab del" onclick="delPDF(${idx},${fi});event.stopPropagation()" title="حذف">🗑️</button>
+      </div>
+    </div>
+  `).join('')+(files.length?`<div class="pdf-count">📁 ${files.length} ملف${files.length>1?' مرفق':' مرفق'}</div>`:'');
+}
+function delPDF(idx,fi){
+  URL.revokeObjectURL(pdfStore[idx][fi].url);
+  pdfStore[idx].splice(fi,1);
+  renderPDFList(idx);updatePDFCount();
+}
+function updatePDFCount(){
+  const total=Object.values(pdfStore).reduce((s,a)=>s+a.length,0);
+  document.getElementById('pdfCount').textContent=total;
+}
+function fmtSize(b){if(b<1024)return b+' B';if(b<1048576)return(b/1024).toFixed(1)+' KB';return(b/1048576).toFixed(1)+' MB';}
+
+// ==================== PLC ====================
+function buildPLC(){
+  const g=document.getElementById('plcMembers');
+  g.innerHTML=PLC_MEMBERS.map(m=>`
+    <div class="plc-member">
+      <div class="plc-avatar">${m.emoji}</div>
+      <div class="plc-name">${m.name}</div>
+      <div class="plc-role">${m.role}</div>
+      <span class="plc-status"></span>
+    </div>
+  `).join('');
+  const today=new Date();
+  document.getElementById('plcDate').valueAsDate=today;
+  renderPLCLog();
+}
+function addPLCSession(){
+  const topic=document.getElementById('plcTopic').value.trim();
+  const date=document.getElementById('plcDate').value;
+  const attend=document.getElementById('plcAttend').value.trim();
+  const notes=document.getElementById('plcNotes').value.trim();
+  if(!topic){toast('⚠️ أدخلي موضوع الجلسة','#C0392B');return;}
+  plcSessions.unshift({topic,date,attend,notes,id:Date.now()});
+  document.getElementById('plcTopic').value='';
+  document.getElementById('plcAttend').value='';
+  document.getElementById('plcNotes').value='';
+  renderPLCLog();
+  document.getElementById('sessionCount').textContent=plcSessions.length;
+  toast('✅ تم تسجيل الجلسة بنجاح!');
+}
+function renderPLCLog(){
+  const log=document.getElementById('plcLog');
+  if(!plcSessions.length){log.innerHTML='<div style="color:var(--soft);font-size:13px;text-align:center;padding:20px">لا توجد جلسات بعد — سجّلي أول جلسة 🎯</div>';return;}
+  log.innerHTML=plcSessions.map(s=>`
+    <div class="session-entry">
+      <div class="se-top"><span class="se-title">📝 ${s.topic}</span><span class="se-date">${s.date||'—'}</span></div>
+      ${s.attend?`<div style="font-size:11px;color:var(--gold-light);margin-bottom:5px">👥 ${s.attend}</div>`:''}
+      ${s.notes?`<div class="se-note">${s.notes}</div>`:''}
+    </div>
+  `).join('');
+}
+
+// ==================== PARENTS ====================
+function buildParents(){
+  const list=document.getElementById('parentList');
+  list.innerHTML=STUDENTS.map((s,i)=>`
+    <div class="pr-item" onclick="selectStudent(${i})" id="pri${i}">
+      <div class="pr-av">${s.emoji}</div>
+      <div class="pr-info">
+        <div class="pr-name">${s.name}</div>
+        <div class="pr-level" style="color:${levelColor(s.level)}">${s.level} • ${s.avg}%</div>
+      </div>
+    </div>
+  `).join('');
+}
+function levelColor(l){return l==='متقدمة'?'#4ECBA0':l==='متوسطة'?'var(--gold)':'#FF7B6B';}
+function selectStudent(i){
+  document.querySelectorAll('.pr-item').forEach(el=>el.classList.remove('selected'));
+  document.getElementById('pri'+i).classList.add('selected');
+  const s=STUDENTS[i];
+  const preview=document.getElementById('reportPreview');
+  const skills=['speaking','writing','reading','listening','grammar','vocab'];
+  const skillNames={speaking:'النطق',writing:'الكتابة',reading:'القراءة',listening:'الاستماع',grammar:'القواعد',vocab:'المفردات'};
+  const skillColors=['#D4A843','#12A87F','#1A6FA0','#7B3FA5','#C0392B','#F0C862'];
+  preview.innerHTML=`
+    <div class="rp-header">
+      <div class="rp-avatar">${s.emoji}</div>
+      <div><div class="rp-name">${s.name}</div><div class="rp-date">${new Date().toLocaleDateString('ar-SA')}</div></div>
+      <div style="margin-right:auto;font-size:13px;font-weight:700;color:${levelColor(s.level)};background:rgba(255,255,255,.05);border-radius:8px;padding:5px 12px">${s.level}</div>
+    </div>
+    <div style="font-size:12px;color:var(--soft);margin-bottom:10px">📊 مستوى المهارات اللغوية</div>
+    <div class="skill-bars">
+      ${skills.map((sk,si)=>`
+        <div class="skill-row">
+          <div class="skill-name">${skillNames[sk]}</div>
+          <div class="skill-bar"><div class="skill-fill" style="width:${s.scores[sk]}%;background:${skillColors[si]}"></div></div>
+          <div class="skill-pct" style="color:${skillColors[si]}">${s.scores[sk]}%</div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="rp-note">
+      📝 ملاحظة للمعلمة: الطالبة ${s.name} تُظهر ${s.level==='متقدمة'?'مستوى متميزاً في جميع المهارات اللغوية، ويُنصح بتقديم إثراء إضافي.':s.level==='متوسطة'?'تقدماً ملحوظاً، مع الحاجة لدعم مهاري في الجوانب التي تقل عن 75%.':'حاجة ماسة لخطة علاجية فردية وتواصل مكثف مع ولي الأمر.'}
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;color:var(--soft)">
+      <span>📱 نسبة الحضور:</span>
+      <div style="flex:1;height:6px;background:rgba(255,255,255,.06);border-radius:6px;overflow:hidden">
+        <div style="width:${s.attendance}%;height:100%;background:linear-gradient(90deg,var(--emerald),var(--emerald-light));border-radius:6px"></div>
+      </div>
+      <span style="color:var(--emerald-light);font-weight:700">${s.attendance}%</span>
+    </div>
+    <div class="rp-actions">
+      <button class="btn-sm" onclick="toast('📤 تم إرسال تقرير '+\`${s.name}\`+' عبر واتساب! 📱')">📲 إرسال واتساب</button>
+      <button class="btn-sm" onclick="toast('🎬 جاري إنشاء فيديو تقرير '+\`${s.name}\`+'...')">🎬 إنشاء فيديو</button>
+      <button class="btn-sm" onclick="toast('🖨️ تم تجهيز التقرير للطباعة!')">🖨️ طباعة</button>
+    </div>
+  `;
+}
+
+// ==================== EARLY WARNING ====================
+function buildWarning(){
+  const tbody=document.getElementById('riskTable');
+  const sortedS=[...STUDENTS].sort((a,b)=>a.avg-b.avg);
+  tbody.innerHTML=sortedS.map(s=>{
+    const risk=s.avg<60||s.attendance<75?'high':s.avg<75||s.attendance<85?'mid':'low';
+    const rLabel=risk==='high'?'خطر عالٍ':risk==='mid'?'متوسط':'آمنة';
+    return `<tr>
+      <td>${s.emoji} ${s.name}</td>
+      <td>${s.avg}%</td>
+      <td>${s.attendance}%</td>
+      <td><span class="risk-badge risk-${risk}"><span class="risk-dot"></span>${rLabel}</span></td>
+    </tr>`;
+  }).join('');
+
+  // Bar chart
+  const high=sortedS.filter(s=>s.avg<60||s.attendance<75).length;
+  const mid=sortedS.filter(s=>(s.avg>=60&&s.avg<75)||(s.attendance>=75&&s.attendance<85)).length;
+  const low=sortedS.length-high-mid;
+  const bars=[
+    {label:'خطر عالٍ',val:high,color:'#C0392B',max:8},
+    {label:'متوسط',val:mid,color:'#D4A843',max:8},
+    {label:'آمنة',val:low,color:'#12A87F',max:8},
+  ];
+  const bc=document.getElementById('riskBarChart');
+  bc.innerHTML=bars.map(b=>`
+    <div class="bc-bar-wrap">
+      <div class="bc-val" style="color:${b.color}">${b.val}</div>
+      <div class="bc-bar" style="height:${(b.val/b.max)*120}px;background:linear-gradient(to top,${b.color}99,${b.color})" title="${b.val} طالبة"></div>
+      <div class="bc-label">${b.label}</div>
+    </div>
+  `).join('');
+
+  // Interventions
+  const interv=document.getElementById('interventions');
+  const steps=[
+    {icon:'📞',text:'التواصل الفوري مع أولياء أمور الطالبات عالية الخطر',color:'rgba(192,57,43,.15)',border:'rgba(192,57,43,.3)'},
+    {icon:'📋',text:'وضع خطة علاجية فردية لكل طالبة في خطر',color:'rgba(212,168,67,.1)',border:'rgba(212,168,67,.3)'},
+    {icon:'👩‍🏫',text:'تنسيق مع المرشدة الطلابية لجلسات دعم',color:'rgba(13,122,95,.1)',border:'rgba(13,122,95,.3)'},
+    {icon:'📊',text:'متابعة أسبوعية لقياس التحسن وتعديل الخطة',color:'rgba(26,111,160,.1)',border:'rgba(26,111,160,.3)'},
+  ];
+  interv.innerHTML=steps.map(s=>`
+    <div style="display:flex;gap:10px;align-items:flex-start;background:${s.color};border:1px solid ${s.border};border-radius:10px;padding:11px 14px">
+      <span style="font-size:18px">${s.icon}</span>
+      <span style="font-size:13px;line-height:1.5">${s.text}</span>
+    </div>
+  `).join('');
+}
+
+// ==================== KPI ====================
+function buildKPI(){
+  const g=document.getElementById('kpiGrid');
+  g.innerHTML=KPI_DATA.map(k=>`
+    <div class="kpi-card">
+      <div class="kpi-trend">${k.trend}</div>
+      <div class="kpi-icon">${k.icon}</div>
+      <div class="kpi-label">${k.label}</div>
+      <div class="kpi-value">${typeof k.val==='function'?k.val():k.val}</div>
+      <div class="kpi-target">${k.target}</div>
+      <div class="kpi-mini-bar"><div class="kpi-mini-fill" style="width:${k.pct}%"></div></div>
+    </div>
+  `).join('');
+}
+
+// ==================== AI MIRROR ====================
+function buildMirror(){
+  const sel=document.getElementById('skillSelector');
+  sel.innerHTML=SKILLS.map((s,i)=>`<button class="sk-btn${i===0?' active':''}" onclick="selectSkill(${i},this)">${s}</button>`).join('');
+  const ms=document.getElementById('mirrorStudent');
+  ms.innerHTML=STUDENTS.map(s=>`<option>${s.emoji} ${s.name}</option>`).join('');
+  renderMirrorHistory();
+}
+function selectSkill(i,btn){
+  selectedSkill=i;
+  document.querySelectorAll('.sk-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+let recordTimer=null;
+function toggleRecord(){
+  const btn=document.getElementById('recordBtn');
+  const wave=document.getElementById('waveEl');
+  const status=document.getElementById('recordStatus');
+  if(!isRecording){
+    isRecording=true;
+    btn.classList.add('recording');btn.textContent='⏹️';
+    wave.style.visibility='visible';
+    status.textContent='جاري التسجيل... تحدثي الآن 🎤';
+    status.style.color='#FF7B6B';
+    recordTimer=setTimeout(()=>finishRecord(),4000);
+  } else {
+    clearTimeout(recordTimer);finishRecord();
+  }
+}
+function finishRecord(){
+  isRecording=false;
+  const btn=document.getElementById('recordBtn');const wave=document.getElementById('waveEl');const status=document.getElementById('recordStatus');
+  btn.classList.remove('recording');btn.textContent='🎤';
+  wave.style.visibility='hidden';
+  status.textContent='جاري التحليل... ⚡';status.style.color='var(--gold-light)';
+  setTimeout(()=>{
+    const studentName=document.getElementById('mirrorStudent').value.replace(/^./,'').trim();
+    const scores={speaking:Math.floor(Math.random()*25)+65,writing:Math.floor(Math.random()*25)+65,reading:Math.floor(Math.random()*25)+65,grammar:Math.floor(Math.random()*25)+65};
+    const avg=(scores.speaking+scores.writing+scores.reading+scores.grammar)/4;
+    const cefrIdx=avg<50?0:avg<60?1:avg<70?2:avg<80?3:avg<90?4:5;
+    const cefr=CEFR[cefrIdx];
+    const result=document.getElementById('evalResult');
+    result.style.display='block';
+    result.innerHTML=`
+      <div class="cefr-badge">🏅 المستوى: ${cefr}</div>
+      <div class="eval-skills">
+        <div class="es-row"><span>النطق</span><div style="flex:1;height:6px;background:rgba(255,255,255,.06);border-radius:6px;overflow:hidden"><div style="width:${scores.speaking}%;height:100%;background:var(--gold);border-radius:6px"></div></div><span style="color:var(--gold)">${scores.speaking}%</span></div>
+        <div class="es-row"><span>القواعد</span><div style="flex:1;height:6px;background:rgba(255,255,255,.06);border-radius:6px;overflow:hidden"><div style="width:${scores.grammar}%;height:100%;background:var(--emerald-light);border-radius:6px"></div></div><span style="color:var(--emerald-light)">${scores.grammar}%</span></div>
+        <div class="es-row"><span>الطلاقة</span><div style="flex:1;height:6px;background:rgba(255,255,255,.06);border-radius:6px;overflow:hidden"><div style="width:${scores.reading}%;height:100%;background:#1A6FA0;border-radius:6px"></div></div><span style="color:#6DBFFF">${scores.reading}%</span></div>
+      </div>
+      <div style="margin-top:10px;font-size:12px;color:var(--soft)">${avg>=80?'🌟 أداء ممتاز — يُنصح بتمارين إثرائية':avg>=65?'📈 أداء جيد — استمري في التدريب':' ⚠️ تحتاج دعماً إضافياً في النطق'}</div>
+    `;
+    mirrorHistory.unshift({name:studentName,skill:SKILLS[selectedSkill],cefr,scores,date:new Date().toLocaleDateString('ar-SA')});
+    renderMirrorHistory();
+    status.textContent='تم التحليل بنجاح ✅';status.style.color='var(--emerald-light)';
+    toast('✅ تم تقييم '+studentName+' — '+cefr);
+  },1800);
+}
+function renderMirrorHistory(){
+  const h=document.getElementById('mirrorHistory');
+  if(!mirrorHistory.length){h.innerHTML='<div style="color:var(--soft);font-size:13px;text-align:center;padding:20px">لا توجد تقييمات بعد</div>';return;}
+  h.innerHTML=mirrorHistory.map(m=>`
+    <div class="mh-item">
+      <div class="mh-top"><span class="mh-name">👩 ${m.name}</span><span class="mh-date">${m.date}</span></div>
+      <div style="font-size:11px;color:var(--soft);margin-bottom:7px">${m.skill} • مستوى ${m.cefr}</div>
+      <div class="mh-scores">
+        <span class="mh-score">نطق: ${m.scores.speaking}%</span>
+        <span class="mh-score">قواعد: ${m.scores.grammar}%</span>
+        <span class="mh-score">طلاقة: ${m.scores.reading}%</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ==================== BEHAVIOR ====================
+function buildBehavior(){
+  renderStudentsList();renderBehaviorActions();renderTopStudents();renderBehaviorLog();
+}
+const BEHAVIOR_ACTIONS=[
+  {label:'مشاركة فعّالة',pts:5,type:'pos',icon:'🙋‍♀️'},
+  {label:'إجابة صحيحة',pts:3,type:'pos',icon:'✅'},
+  {label:'مساعدة زميلة',pts:4,type:'pos',icon:'🤝'},
+  {label:'إتمام الواجب',pts:5,type:'pos',icon:'📝'},
+  {label:'تأخر في الدخول',pts:-2,type:'neg',icon:'⏰'},
+  {label:'إزعاج الحصة',pts:-3,type:'neg',icon:'🔇'},
+  {label:'غياب بدون عذر',pts:-5,type:'neg',icon:'❌'},
+];
+function renderStudentsList(){
+  const el=document.getElementById('studentsList');
+  el.innerHTML=behaviorData.map((s,i)=>`
+    <div class="student-card${selectedStudent===i?' selected-s':''}" onclick="selectBehaviorStudent(${i})">
+      <div class="std-av" style="background:rgba(212,168,67,.12)">${s.emoji}</div>
+      <div><div class="std-name">${s.name}</div><div class="std-pts">النقاط: ${s.points}</div></div>
+      <div class="pts-badge">${s.points}⭐</div>
+    </div>
+  `).join('');
+}
+function selectBehaviorStudent(i){
+  selectedStudent=i;
+  renderStudentsList();
+  document.getElementById('selectedStudentLabel').textContent='الطالبة المختارة: '+behaviorData[i].name;
+  renderBehaviorActions();
+}
+function renderBehaviorActions(){
+  const el=document.getElementById('behaviorActions');
+  if(selectedStudent===null){el.innerHTML='';return;}
+  el.innerHTML=BEHAVIOR_ACTIONS.map(a=>`
+    <button class="bact ${a.type}" onclick="addBehaviorPoint(${JSON.stringify(a).replace(/"/g,'&quot;')})">
+      ${a.icon} ${a.label} <span class="bact-pts" style="color:${a.type==='pos'?'#4ECBA0':'#FF7B6B'}">${a.pts>0?'+':''}${a.pts}</span>
+    </button>
+  `).join('');
+}
+function addBehaviorPoint(action){
+  if(selectedStudent===null){toast('⚠️ اختاري طالبة أولاً','#C0392B');return;}
+  const s=behaviorData[selectedStudent];
+  s.points=Math.max(0,s.points+action.pts);
+  s.log.unshift({action:action.label,pts:action.pts,time:new Date().toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'})});
+  renderStudentsList();renderTopStudents();renderBehaviorLog();
+  toast((action.pts>0?'✅ ':' ⚠️')+s.name+': '+action.label+' ('+(action.pts>0?'+':'')+action.pts+')',(action.pts>0?'var(--emerald)':'#C0392B'));
+}
+function renderTopStudents(){
+  const sorted=[...behaviorData].sort((a,b)=>b.points-a.points).slice(0,5);
+  document.getElementById('topStudents').innerHTML=sorted.map((s,i)=>`
+    <div class="ts-item">
+      <div class="ts-rank">${i+1}</div>
+      <span style="font-size:16px">${s.emoji}</span>
+      <div class="ts-name">${s.name}</div>
+      <div class="ts-pts">${s.points}⭐</div>
+    </div>
+  `).join('');
+}
+function renderBehaviorLog(){
+  const allLog=[];
+  behaviorData.forEach(s=>s.log.forEach(l=>allLog.push({...l,name:s.name,emoji:s.emoji})));
+  allLog.sort((a,b)=>0);
+  const el=document.getElementById('behaviorLog');
+  if(!allLog.length){el.innerHTML='<div style="color:var(--soft);font-size:12px;text-align:center;padding:14px">لا توجد إدخالات بعد</div>';return;}
+  el.innerHTML=allLog.slice(0,20).map(l=>`
+    <div class="blog-item">
+      <span class="blog-icon">${l.pts>0?'✅':'⚠️'}</span>
+      <span class="blog-name">${l.emoji} ${l.name}</span>
+      <span class="blog-act">${l.action}</span>
+      <span class="blog-pts" style="color:${l.pts>0?'#4ECBA0':'#FF7B6B'}">${l.pts>0?'+':''}${l.pts}</span>
+      <span class="blog-time">${l.time}</span>
+    </div>
+  `).join('');
+}
+
+// ==================== ANALYSIS ====================
+const CHART_DATA={
+  daily:{labels:['أمس','الثلاثاء','الأربعاء','الخميس','اليوم'],data:[72,75,70,78,82]},
+  weekly:{labels:['الأسبوع 1','الأسبوع 2','الأسبوع 3','الأسبوع 4','الأسبوع 5'],data:[65,70,73,79,84]},
+  monthly:{labels:['سبتمبر','أكتوبر','نوفمبر','ديسمبر','يناير','فبراير'],data:[60,65,70,76,81,86]},
+};
+function setPeriod(p,btn){
+  currentPeriod=p;
+  document.querySelectorAll('.ptab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  drawLineChart();
+}
+function drawLineChart(){
+  const canvas=document.getElementById('lineChart');
+  const ctx=canvas.getContext('2d');
+  const data=CHART_DATA[currentPeriod];
+  const W=canvas.width,H=canvas.height;
+  ctx.clearRect(0,0,W,H);
+  const pad={t:20,b:30,l:40,r:20};
+  const cW=W-pad.l-pad.r,cH=H-pad.t-pad.b;
+  const minV=50,maxV=100;
+  const pts=data.data.map((v,i)=>({x:pad.l+(i/(data.data.length-1))*cW,y:pad.t+cH-(v-minV)/(maxV-minV)*cH}));
+  // Grid
+  [60,70,80,90].forEach(v=>{
+    const y=pad.t+cH-(v-minV)/(maxV-minV)*cH;
+    ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(W-pad.r,y);
+    ctx.strokeStyle='rgba(255,255,255,.06)';ctx.lineWidth=1;ctx.stroke();
+    ctx.fillStyle='rgba(138,172,184,.6)';ctx.font='10px Cairo';ctx.fillText(v+'%',2,y+4);
+  });
+  // Area
+  ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);
+  pts.forEach(p=>ctx.lineTo(p.x,p.y));
+  ctx.lineTo(pts[pts.length-1].x,pad.t+cH);ctx.lineTo(pts[0].x,pad.t+cH);ctx.closePath();
+  const grad=ctx.createLinearGradient(0,pad.t,0,pad.t+cH);
+  grad.addColorStop(0,'rgba(212,168,67,.25)');grad.addColorStop(1,'rgba(212,168,67,.02)');
+  ctx.fillStyle=grad;ctx.fill();
+  // Line
+  ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);
+  pts.forEach(p=>ctx.lineTo(p.x,p.y));
+  ctx.strokeStyle='#D4A843';ctx.lineWidth=2.5;ctx.lineJoin='round';ctx.stroke();
+  // Points
+  pts.forEach((p,i)=>{
+    ctx.beginPath();ctx.arc(p.x,p.y,5,0,Math.PI*2);
+    ctx.fillStyle='#D4A843';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle='rgba(232,244,240,.8)';ctx.font='11px Cairo';ctx.textAlign='center';
+    ctx.fillText(data.labels[i],p.x,H-8);
+    ctx.fillStyle='#F0C862';ctx.font='bold 11px Cairo';ctx.fillText(data.data[i]+'%',p.x,p.y-10);
+  });
+}
+function buildAnalysis(){
+  const diag=document.getElementById('diagGrid');
+  const adv=STUDENTS.filter(s=>s.level==='متقدمة').length;
+  const mid=STUDENTS.filter(s=>s.level==='متوسطة').length;
+  const weak=STUDENTS.filter(s=>s.level==='ضعيفة').length;
+  diag.innerHTML=[
+    {icon:'🌟',val:adv,lbl:'متقدمة',color:'#4ECBA0'},
+    {icon:'📈',val:mid,lbl:'متوسطة',color:'var(--gold)'},
+    {icon:'⚠️',val:weak,lbl:'ضعيفة',color:'#FF7B6B'},
+    {icon:'👥',val:STUDENTS.length,lbl:'الإجمالي',color:'var(--soft)'},
+  ].map(d=>`
+    <div class="diag-card">
+      <div class="diag-icon">${d.icon}</div>
+      <div class="diag-val" style="color:${d.color}">${d.val}</div>
+      <div class="diag-lbl">${d.lbl}</div>
+    </div>
+  `).join('');
+
+  const dec=document.getElementById('decisionsPanel');
+  dec.innerHTML=[
+    {icon:'🎯',text:'توجيه الطالبات المتقدمات لبرامج إثراء وتحديات متقدمة',color:'rgba(13,122,95,.1)',border:'rgba(13,122,95,.3)'},
+    {icon:'📚',text:'خطة علاجية مكثفة للطالبات الضعيفات مع جلسات فردية',color:'rgba(192,57,43,.1)',border:'rgba(192,57,43,.3)'},
+    {icon:'🔄',text:'تعديل استراتيجية التدريس بناءً على بيانات التحليل الأسبوعي',color:'rgba(212,168,67,.1)',border:'rgba(212,168,67,.3)'},
+    {icon:'📞',text:'التواصل مع أولياء أمور الطالبات الضعيفات فوراً',color:'rgba(26,111,160,.1)',border:'rgba(26,111,160,.3)'},
+  ].map(d=>`
+    <div style="display:flex;gap:10px;background:${d.color};border:1px solid ${d.border};border-radius:10px;padding:11px 14px;font-size:13px;align-items:flex-start">
+      <span style="font-size:18px">${d.icon}</span><span style="line-height:1.5;color:var(--soft)">${d.text}</span>
+    </div>
+  `).join('');
+  setTimeout(drawLineChart,300);
+}
+
+// ==================== PORTFOLIO ====================
+function buildPortfolio(){
+  const sidebar=document.getElementById('portfolioSidebar');
+  sidebar.innerHTML=portfolioData.map((s,i)=>`
+    <div class="pf-student${portfolioStudent===i?' active-pf':''}" onclick="openPortfolio(${i})" id="pfs${i}">
+      <div class="pf-av" style="background:rgba(212,168,67,.12)">${s.emoji}</div>
+      <div><div class="pf-name">${s.name}</div><div class="pf-items">${s.items.length} عنصر في الملف</div></div>
+    </div>
+  `).join('');
+}
+function openPortfolio(i){
+  portfolioStudent=i;
+  document.querySelectorAll('.pf-student').forEach(el=>el.classList.remove('active-pf'));
+  document.getElementById('pfs'+i).classList.add('active-pf');
+  const s=portfolioData[i];
+  const main=document.getElementById('portfolioMain');
+  main.innerHTML=`
+    <div class="pm-header">
+      <div class="pm-av">${s.emoji}</div>
+      <div><div class="pm-name">${s.name}</div><div class="pm-level" style="color:${levelColor(s.level)}">${s.level} • معدل: ${s.avg}%</div></div>
+      <div style="margin-right:auto">
+        <button class="btn-gold" onclick="addPortfolioItem(${i})">+ إضافة عنصر</button>
+      </div>
+    </div>
+    <div style="font-size:13px;font-weight:700;color:var(--gold-light);margin-bottom:14px">📁 عناصر ملف الإنجاز (${s.items.length})</div>
+    <div class="pf-items-grid" id="pfig${i}">
+      ${s.items.map((it,ii)=>`
+        <div class="pf-item-card">
+          <div class="pf-item-grade">${it.grade}</div>
+          <div class="pf-item-icon">${it.icon}</div>
+          <div class="pf-item-title">${it.title}</div>
+          <div class="pf-item-date">${it.date}</div>
+        </div>
+      `).join('')}
+      <div class="pf-add-btn" onclick="addPortfolioItem(${i})">
+        <div style="font-size:28px;margin-bottom:6px">+</div>
+        إضافة عنصر جديد
+      </div>
+    </div>
+    <div class="divider" style="margin:20px 0"></div>
+    <div style="font-size:13px;font-weight:700;color:var(--gold-light);margin-bottom:12px">📄 رفع ملفات للملف الرقمي</div>
+    <div class="pdf-zone" onclick="">
+      <input type="file" accept="application/pdf,image/*" multiple onchange="addPortfolioPDF(${i},event)">
+      <div class="pdf-zone-label"><span style="font-size:22px">📎</span><div><strong>إرفاق ملفات</strong>PDF أو صور</div></div>
+    </div>
+    <div id="pf-files-${i}" style="margin-top:10px"></div>
+  `;
+}
+const portfolioPDFs={};
+function addPortfolioPDF(si,e){
+  if(!portfolioPDFs[si])portfolioPDFs[si]=[];
+  Array.from(e.target.files).forEach(f=>{
+    portfolioPDFs[si].push({name:f.name,size:f.size,url:URL.createObjectURL(f)});
+  });
+  const el=document.getElementById('pf-files-'+si);
+  if(!el)return;
+  el.innerHTML=portfolioPDFs[si].map((f,fi)=>`
+    <div class="pdf-item">
+      <span style="font-size:16px">📎</span>
+      <div class="pdf-info"><div class="pdf-name">${f.name}</div><div class="pdf-size">${fmtSize(f.size)}</div></div>
+      <div class="pdf-acts">
+        <button class="pab view" onclick="window.open('${f.url}','_blank');event.stopPropagation()">👁️</button>
+      </div>
+    </div>
+  `).join('');
+  e.target.value='';
+  toast('✅ تمت الإضافة إلى ملف '+portfolioData[si].name);
+}
+function addPortfolioItem(i){
+  const icons=['🎤','✍️','📖','🎨','📊','🎯','📝','🏆'];
+  const titles=['تسجيل صوتي','مهمة كتابية','قراءة جهرية','مشروع إبداعي','تقرير بياني','مهمة هدفية','اختبار قصير','إنجاز مميز'];
+  const grades=['A+','A','B+','B','C+'];
+  const r=Math.floor(Math.random()*icons.length);
+  portfolioData[i].items.push({
+    title:titles[r],icon:icons[r],
+    date:new Date().toISOString().split('T')[0],
+    grade:grades[Math.floor(Math.random()*3)]
+  });
+  openPortfolio(i);
+  buildPortfolio();
+  toast('✅ تمت إضافة عنصر جديد لملف '+portfolioData[i].name);
+}
+
+// ==================== FORMULA ====================
+function buildFormula(){
+  const el=document.getElementById('formulaTemplates');
+  el.innerHTML=FORMULA_TEMPLATES.map(t=>`
+    <div style="background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;padding:16px">
+      <div style="font-size:12px;color:var(--gold-light);font-weight:700;margin-bottom:8px">📌 ${t.bnd}</div>
+      <div style="font-size:13px;color:var(--soft);line-height:1.7">${t.text}</div>
+      <button class="btn-sm" style="margin-top:10px" onclick="copyText('${t.text.replace(/'/g,"\\'")}')">📋 نسخ</button>
+    </div>
+  `).join('');
+  renderSavedFormulas();
+}
+function copyFormula(){
+  const t=['t1','t2','t3','t4','t5'].map(id=>document.getElementById(id).textContent).map(t=>t==='___'?'___':t);
+  const text=`تم تطبيق استراتيجية ${t[0]} بناءً على تحليل بيانات ${t[1]}، مما أدى إلى تحسن بنسبة ${t[2]} في ${t[3]}، وتم توثيق الأثر عبر ${t[4]}.`;
+  navigator.clipboard.writeText(text).catch(()=>{});
+  if(!t.includes('___')&&t.some(v=>v!='___')){
+    savedFormulas.unshift({text,date:new Date().toLocaleDateString('ar-SA')});
+    renderSavedFormulas();
+  }
+  toast('📋 تم نسخ الصيغة!');
+}
+function clearFormula(){
+  ['t1','t2','t3','t4','t5'].forEach(id=>document.getElementById(id).textContent='___');
+}
+function renderSavedFormulas(){
+  const el=document.getElementById('savedFormulas');
+  if(!savedFormulas.length){el.innerHTML='<div style="color:var(--soft);font-size:13px">لا توجد صيغ محفوظة بعد</div>';return;}
+  el.innerHTML=savedFormulas.map((f,i)=>`
+    <div style="background:rgba(212,168,67,.04);border:1px solid rgba(212,168,67,.18);border-radius:10px;padding:14px">
+      <div style="font-size:11px;color:var(--soft);margin-bottom:6px">${f.date}</div>
+      <div style="font-size:13px;line-height:1.7;color:var(--text)">${f.text}</div>
+      <button class="btn-sm" style="margin-top:8px" onclick="copyText('${f.text.replace(/'/g,"\\'")}')">📋 نسخ</button>
+    </div>
+  `).join('');
+}
+function copyText(t){
+  navigator.clipboard.writeText(t).catch(()=>{});
+  toast('📋 تم النسخ!');
+}
+
+// ==================== START ====================
+init();
+</script>
+
+</body>
+</html>
